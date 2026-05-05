@@ -1,0 +1,1407 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Assessment — Solve Buddy's Case</title>
+<style>
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white:        #ffffff;
+    --sage:         #cbd2c8;
+    --teal:         #66b2b2;
+    --teal-dark:    #3d8a8a;
+    --teal-darker:  #2a6666;
+    --teal-light:   #e8f4f4;
+    --teal-mid:     #c2dede;
+    --sage-light:   #f0f2ef;
+    --sage-mid:     #e2e6e0;
+    --sage-dark:    #7a8878;
+    --text-dark:    #1a2e2e;
+    --text-mid:     #3d5452;
+    --text-light:   #607472;
+    --amber:        #c47d10;
+    --amber-light:  #fdf3e3;
+    --amber-border: #e8a020;
+    --green-dark:   #1e6b45;
+    --green-light:  #eaf6ef;
+    --green-border: #52b788;
+    --green-text:   #1e6b45;
+    --red-dark:     #922b21;
+    --red-light:    #fdf0ef;
+    --red-border:   #e07070;
+    --red-text:     #7b2020;
+    --bg-page:      #f5f7f5;
+    --bg-card:      #ffffff;
+    --bg-deep:      #f0f4f4;
+    --border:       #dde3db;
+    --focus:        #66b2b2;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px 48px;
+  }
+
+  .module-wrap {
+    width: 100%;
+    max-width: 760px;
+  }
+
+  /* ── Header ── */
+  .module-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .module-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+
+  .module-title {
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .module-subtitle {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.65;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ── Progress ── */
+  .progress-wrap { margin-bottom: 24px; }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+  }
+
+  .progress-fraction {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--sage-mid);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--teal-dark), var(--teal));
+    border-radius: 3px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  /* ── Case File Card ── */
+  .case-file {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  .case-file-header {
+    background: linear-gradient(135deg, var(--teal-light), #d8eeed);
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--teal-mid);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .case-file-icon { font-size: 36px; flex-shrink: 0; }
+
+  .case-file-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--teal-darker);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+
+  .case-file-sub {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .case-file-body { padding: 18px 22px; }
+
+  .case-narrative {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .case-narrative strong { color: var(--text-dark); }
+
+  /* ── Lab Values Strip ── */
+  .lab-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    padding: 16px 22px;
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border);
+  }
+
+  .lab-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+  }
+
+  .lab-chip-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+
+  .lab-chip-value {
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .lab-chip-note {
+    font-size: 10px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .val-critical { color: var(--red-dark); }
+  .val-warning  { color: var(--amber); }
+  .val-good     { color: var(--green-dark); }
+
+  /* ── Timeline ── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 28px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--teal-mid), var(--amber-border));
+    border-radius: 1px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -27px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--teal);
+  }
+
+  .timeline-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .timeline-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal-dark);
+    margin-bottom: 4px;
+  }
+
+  .timeline-text {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  .timeline-text strong { color: var(--text-dark); }
+
+  /* ── Section Label ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teal-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--teal-mid);
+  }
+
+  /* ── Question Card ── */
+  .question-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px 20px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(102,178,178,0.08);
+  }
+
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--teal-dark), var(--teal));
+  }
+
+  .question-number {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--teal-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .question-number::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--teal-mid);
+  }
+
+  .question-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.55;
+  }
+
+  /* ── Options ── */
+  .options-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .option-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-mid);
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+    font-family: inherit;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--teal);
+    color: var(--text-dark);
+    background: var(--teal-light);
+    transform: translateX(3px);
+  }
+
+  .option-btn:focus-visible {
+    outline: 2.5px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .option-btn:disabled { cursor: default; transform: none; }
+
+  .option-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sage-light);
+    border: 1.5px solid var(--sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-light);
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover:not(:disabled) .option-letter {
+    background: var(--teal-mid);
+    border-color: var(--teal);
+    color: var(--teal-darker);
+  }
+
+  .option-btn.correct {
+    border-color: var(--green-border);
+    background: var(--green-light);
+    color: var(--green-text);
+  }
+
+  .option-btn.correct .option-letter {
+    background: var(--green-border);
+    border-color: var(--green-border);
+    color: var(--white);
+    font-size: 13px;
+  }
+
+  .option-btn.incorrect {
+    border-color: var(--red-border);
+    background: var(--red-light);
+    color: var(--red-text);
+  }
+
+  .option-btn.incorrect .option-letter {
+    background: var(--red-border);
+    border-color: var(--red-border);
+    color: var(--white);
+    font-size: 13px;
+  }
+
+  .option-btn.dimmed { opacity: 0.4; }
+
+  /* ── Feedback ── */
+  .feedback-box {
+    display: none;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 4px;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .feedback-box.correct-fb {
+    display: block;
+    background: var(--green-light);
+    border: 1px solid var(--green-border);
+    color: var(--green-text);
+  }
+
+  .feedback-box.incorrect-fb {
+    display: block;
+    background: var(--red-light);
+    border: 1px solid var(--red-border);
+    color: var(--red-text);
+  }
+
+  .feedback-strong {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  .feedback-box.correct-fb  .feedback-strong { color: var(--green-dark); }
+  .feedback-box.incorrect-fb .feedback-strong { color: var(--red-dark); }
+
+  /* ── Question block visibility ── */
+  .question-block.hidden { display: none; }
+
+  .question-block.reveal {
+    animation: fadeSlide 0.45s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Continue hint ── */
+  .continue-hint {
+    display: none;
+    text-align: center;
+    font-size: 13px;
+    color: var(--teal-dark);
+    font-weight: 600;
+    margin-top: 10px;
+    animation: pulse-hint 1.5s ease infinite;
+  }
+
+  .continue-hint.visible { display: block; }
+
+  @keyframes pulse-hint {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+
+  .q-divider {
+    height: 1px;
+    background: var(--sage-mid);
+    margin: 20px 0;
+  }
+
+  /* ── Outcome Timeline ── */
+  .outcome-timeline {
+    position: relative;
+    padding-left: 32px;
+    margin-top: 16px;
+  }
+
+  .outcome-timeline::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--green-border), var(--teal-mid));
+    border-radius: 1px;
+  }
+
+  .outcome-item {
+    position: relative;
+    margin-bottom: 14px;
+  }
+
+  .outcome-item:last-child { margin-bottom: 0; }
+
+  .outcome-dot {
+    position: absolute;
+    left: -27px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--green-light);
+    border: 2px solid var(--green-border);
+  }
+
+  .outcome-content {
+    background: var(--green-light);
+    border: 1px solid var(--green-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+
+  .outcome-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+  }
+
+  .outcome-text {
+    font-size: 13px;
+    color: var(--green-text);
+    line-height: 1.55;
+  }
+
+  .outcome-text strong { color: var(--green-dark); }
+
+  /* ── Completion Banner ── */
+  .completion-banner {
+    background: var(--bg-card);
+    border: 1px solid var(--teal-mid);
+    border-radius: 14px;
+    padding: 30px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(102,178,178,0.1);
+    animation: fadeSlide 0.5s ease;
+    margin-top: 8px;
+  }
+
+  .completion-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--teal-dark), var(--teal));
+  }
+
+  .completion-banner.hidden { display: none; }
+
+  .banner-emoji  { font-size: 52px; margin-bottom: 14px; display: block; }
+  .banner-title  { font-size: 22px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+  .banner-sub    { font-size: 14px; color: var(--text-light); line-height: 1.6; max-width: 500px; margin: 0 auto 20px; }
+
+  .score-pills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .score-pill {
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .pill-correct  { background: var(--green-light); border: 1.5px solid var(--green-border); color: var(--green-text); }
+  .pill-incorrect{ background: var(--red-light);   border: 1.5px solid var(--red-border);   color: var(--red-text); }
+  .pill-neutral  { background: var(--teal-light);  border: 1.5px solid var(--teal-mid);     color: var(--teal-darker); }
+
+  /* ── Buddy's recovery ── */
+  .recovery-section {
+    display: none;
+    margin-top: 20px;
+    text-align: left;
+    animation: fadeSlide 0.4s ease;
+  }
+
+  .recovery-section.visible { display: block; }
+
+  .recovery-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .recovery-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Key takeaways ── */
+  .takeaway-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+    text-align: left;
+  }
+
+  .takeaway-card {
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .takeaway-icon  { font-size: 22px; margin-bottom: 8px; display: block; }
+  .takeaway-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-dark); margin-bottom: 4px; }
+  .takeaway-value { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 3px; }
+  .takeaway-note  { font-size: 11px; color: var(--text-light); line-height: 1.4; }
+
+  /* ── Btn ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .btn:focus-visible {
+    outline: 2.5px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background: var(--teal-dark);
+    color: var(--white);
+  }
+
+  .btn-primary:hover { background: var(--teal); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--sage-light);
+    color: var(--text-mid);
+    border: 1.5px solid var(--sage-mid);
+  }
+
+  .btn-secondary:hover { background: var(--sage-mid); color: var(--text-dark); }
+
+  .btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Callout ── */
+  .callout-teal {
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+
+  .callout-teal strong { color: var(--text-dark); }
+
+  /* ── Responsive ── */
+  @media (max-width: 520px) {
+    .question-card { padding: 16px 14px 14px; }
+    .question-text { font-size: 14px; }
+    .option-btn    { font-size: 13px; padding: 10px 12px; }
+    .lab-strip     { grid-template-columns: repeat(2, 1fr); }
+  }
+
+</style>
+</head>
+<body>
+
+<main class="module-wrap" role="main">
+
+  <!-- ── Header ── -->
+  <header class="module-header">
+    <div class="module-tag" role="doc-subtitle">Final Assessment</div>
+    <h1 class="module-title">Solve Buddy's Case</h1>
+    <p class="module-subtitle">
+      Apply everything you've learned. Work through three clinical
+      decision-making questions to close this case — from diagnosis
+      to treatment to differentiation.
+    </p>
+  </header>
+
+  <!-- ── Progress ── -->
+  <div
+    class="progress-wrap"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="3"
+    aria-valuenow="0"
+    aria-label="Assessment progress"
+    id="progressBar"
+  >
+    <div class="progress-meta">
+      <span class="progress-label">Progress</span>
+      <span class="progress-fraction" id="progressFraction">0 of 3 answered</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- ── Case File ── -->
+  <div class="case-file" role="region" aria-label="Patient case file">
+
+    <div class="case-file-header">
+      <div class="case-file-icon" aria-hidden="true">🐕</div>
+      <div>
+        <div class="case-file-title">Patient Case File — Buddy</div>
+        <div class="case-file-sub">Canine &nbsp;|&nbsp; Labrador Retriever &nbsp;|&nbsp; Male &nbsp;|&nbsp; 2 years &nbsp;|&nbsp; Presented 40 hours post-ingestion</div>
+      </div>
+    </div>
+
+    <div class="case-file-body">
+      <p class="case-narrative">
+        Buddy was brought to your clinic by his owner, who found him
+        <strong>lethargic and anorexic</strong> this morning. She reports he
+        got into the garage approximately <strong>40 hours ago</strong> and
+        found an <strong>open rodenticide box</strong> and an overturned
+        <strong>vitamin supplement container</strong> on the floor.
+      </p>
+      <p class="case-narrative">
+        On examination: <strong>bradycardia</strong>, mild hypertension,
+        profound weakness, vomiting, and <strong>dark tarry feces</strong>.
+        He is polydipsic and has been urinating frequently. His temperature
+        and respiratory rate are within normal limits.
+      </p>
+    </div>
+
+    <div class="lab-strip" role="region" aria-label="Key lab results">
+      <div class="lab-chip">
+        <div class="lab-chip-label">Total Calcium</div>
+        <div class="lab-chip-value val-critical">15.2 mg/dL</div>
+        <div class="lab-chip-note">↑↑ Critical</div>
+      </div>
+      <div class="lab-chip">
+        <div class="lab-chip-label">Phosphorus</div>
+        <div class="lab-chip-value val-warning">9.1 mg/dL</div>
+        <div class="lab-chip-note">↑ Elevated</div>
+      </div>
+      <div class="lab-chip">
+        <div class="lab-chip-label">Ca × P</div>
+        <div class="lab-chip-value val-critical">138 mg/L</div>
+        <div class="lab-chip-note">↑↑ &gt;70 threshold</div>
+      </div>
+      <div class="lab-chip">
+        <div class="lab-chip-label">PTH</div>
+        <div class="lab-chip-value val-critical">Suppressed</div>
+        <div class="lab-chip-note">Low</div>
+      </div>
+      <div class="lab-chip">
+        <div class="lab-chip-label">BUN</div>
+        <div class="lab-chip-value val-warning">Elevated</div>
+        <div class="lab-chip-note">↑ AKI</div>
+      </div>
+      <div class="lab-chip">
+        <div class="lab-chip-label">Creatinine</div>
+        <div class="lab-chip-value val-warning">Elevated</div>
+        <div class="lab-chip-note">↑ AKI</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Case Timeline ── -->
+  <div class="timeline" role="region" aria-label="Case timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="timeline-content">
+        <div class="timeline-label">Day 0 — Exposure</div>
+        <div class="timeline-text">
+          Buddy gains access to the garage. Owner finds open rodenticide bait
+          box and overturned vitamin D3 supplement container.
+          <strong>Exact amount ingested unknown.</strong>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="timeline-content">
+        <div class="timeline-label">~36–40 Hours Later — Presentation</div>
+        <div class="timeline-text">
+          Owner notices lethargy and anorexia. Buddy presents to your clinic.
+          <strong>Critical lab values confirmed.</strong>
+          GI signs present — melena, vomiting.
+          Cardiovascular signs — bradycardia, hypertension.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout-teal">
+    <strong>Your task:</strong> Use the case history, physical examination
+    findings, and lab results above to answer each clinical question below.
+    All three questions mirror real diagnostic and treatment decisions.
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- QUESTION 1                                -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="question-block" id="q1-block">
+
+    <div class="section-label">Diagnosis</div>
+
+    <div class="question-card" aria-labelledby="q1-text">
+      <div class="question-number" aria-hidden="true">Question 1 of 3</div>
+      <p class="question-text" id="q1-text">
+        Based on Buddy's history, clinical signs, and lab results,
+        what is the most likely diagnosis?
+      </p>
+    </div>
+
+    <ul class="options-list" role="list" aria-label="Answer options for question 1">
+      <li>
+        <button class="option-btn" id="q1-A" onclick="answer(1,'A',false)"
+          aria-label="Option A: Primary hyperparathyroidism">
+          <span class="option-letter" aria-hidden="true">A</span>
+          Primary hyperparathyroidism — PTH-secreting parathyroid adenoma
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q1-B" onclick="answer(1,'B',false)"
+          aria-label="Option B: Ethylene glycol toxicosis">
+          <span class="option-letter" aria-hidden="true">B</span>
+          Ethylene glycol toxicosis — antifreeze ingestion
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q1-C" onclick="answer(1,'C',true)"
+          aria-label="Option C: Cholecalciferol toxicosis">
+          <span class="option-letter" aria-hidden="true">C</span>
+          Cholecalciferol (Vitamin D3) toxicosis — rodenticide or supplement overdose
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q1-D" onclick="answer(1,'D',false)"
+          aria-label="Option D: Paraneoplastic hypercalcemia from lymphoma">
+          <span class="option-letter" aria-hidden="true">D</span>
+          Paraneoplastic hypercalcemia — occult lymphoma secreting PTHrP
+        </button>
+      </li>
+    </ul>
+
+    <div class="feedback-box" id="q1-feedback" role="alert" aria-live="polite"></div>
+
+    <div class="continue-hint" id="q1-hint" aria-live="polite">
+      ↓ &nbsp;Scroll down for Question 2
+    </div>
+
+  </div>
+
+  <div class="q-divider" id="div-1" style="display:none;" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- QUESTION 2                                -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="question-block hidden" id="q2-block" aria-live="polite">
+
+    <div class="section-label">Treatment Decision</div>
+
+    <div class="question-card" aria-labelledby="q2-text">
+      <div class="question-number" aria-hidden="true">Question 2 of 3</div>
+      <p class="question-text" id="q2-text">
+        Buddy presented <strong>40 hours</strong> after ingestion.
+        What is your FIRST treatment priority?
+      </p>
+    </div>
+
+    <ul class="options-list" role="list" aria-label="Answer options for question 2">
+      <li>
+        <button class="option-btn" id="q2-A" onclick="answer(2,'A',false)"
+          aria-label="Option A: Induce emesis and administer activated charcoal">
+          <span class="option-letter" aria-hidden="true">A</span>
+          Induce emesis and administer activated charcoal for GI decontamination
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q2-B" onclick="answer(2,'B',true)"
+          aria-label="Option B: IV normal saline diuresis plus furosemide to promote calcium excretion">
+          <span class="option-letter" aria-hidden="true">B</span>
+          IV normal saline diuresis + furosemide to promote renal calcium excretion
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q2-C" onclick="answer(2,'C',false)"
+          aria-label="Option C: Administer calcitonin subcutaneously every 2 to 3 hours">
+          <span class="option-letter" aria-hidden="true">C</span>
+          Administer calcitonin (4–6 IU/kg SQ) every 2–3 hours as primary treatment
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q2-D" onclick="answer(2,'D',false)"
+          aria-label="Option D: Start dietary calcium restriction and discharge Buddy">
+          <span class="option-letter" aria-hidden="true">D</span>
+          Start dietary calcium restriction and discharge with outpatient monitoring
+        </button>
+      </li>
+    </ul>
+
+    <div class="feedback-box" id="q2-feedback" role="alert" aria-live="polite"></div>
+
+    <div class="continue-hint" id="q2-hint" aria-live="polite">
+      ↓ &nbsp;Scroll down for Question 3
+    </div>
+
+  </div>
+
+  <div class="q-divider" id="div-2" style="display:none;" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- QUESTION 3                                -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="question-block hidden" id="q3-block" aria-live="polite">
+
+    <div class="section-label">Differential Differentiation</div>
+
+    <div class="question-card" aria-labelledby="q3-text">
+      <div class="question-number" aria-hidden="true">Question 3 of 3</div>
+      <p class="question-text" id="q3-text">
+        Kidney tissue analysis is performed. Which single finding would
+        BEST differentiate cholecalciferol toxicosis from
+        ethylene glycol toxicosis?
+      </p>
+    </div>
+
+    <ul class="options-list" role="list" aria-label="Answer options for question 3">
+      <li>
+        <button class="option-btn" id="q3-A" onclick="answer(3,'A',false)"
+          aria-label="Option A: Elevated serum creatinine indicating kidney failure">
+          <span class="option-letter" aria-hidden="true">A</span>
+          Elevated serum creatinine indicating kidney failure
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q3-B" onclick="answer(3,'B',false)"
+          aria-label="Option B: Suppressed PTH with hypercalcemia">
+          <span class="option-letter" aria-hidden="true">B</span>
+          Suppressed PTH in the context of hypercalcemia
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q3-C" onclick="answer(3,'C',true)"
+          aria-label="Option C: Kidney Ca to P ratio of 0.4 to 0.7 compared to greater than 2.5 with ethylene glycol">
+          <span class="option-letter" aria-hidden="true">C</span>
+          Kidney Ca:P ratio of 0.4–0.7 (vs. &gt;2.5 with ethylene glycol)
+        </button>
+      </li>
+      <li>
+        <button class="option-btn" id="q3-D" onclick="answer(3,'D',false)"
+          aria-label="Option D: Polyuria and polydipsia with low urine specific gravity">
+          <span class="option-letter" aria-hidden="true">D</span>
+          Polyuria and polydipsia with low urine specific gravity
+        </button>
+      </li>
+    </ul>
+
+    <div class="feedback-box" id="q3-feedback" role="alert" aria-live="polite"></div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- COMPLETION BANNER                         -->
+  <!-- ══════════════════════════════════════════ -->
+  <div
+    class="completion-banner hidden"
+    id="completionBanner"
+    role="region"
+    aria-label="Case closed — assessment complete"
+    aria-live="polite"
+  >
+    <span class="banner-emoji" id="bannerEmoji" aria-hidden="true"></span>
+    <h2 class="banner-title" id="bannerTitle"></h2>
+    <p class="banner-sub"  id="bannerSub"></p>
+
+    <div class="score-pills" id="scorePills" aria-label="Question results"></div>
+
+    <!-- Buddy's Recovery -->
+    <div class="recovery-section" id="recoverySection">
+      <div class="recovery-title">Buddy's Recovery — What Happened Next</div>
+
+      <div class="outcome-timeline" role="region" aria-label="Recovery timeline">
+        <div class="outcome-item">
+          <div class="outcome-dot" aria-hidden="true"></div>
+          <div class="outcome-content">
+            <div class="outcome-label">Day 1 — Treatment Initiated</div>
+            <div class="outcome-text">
+              IV normal saline diuresis + furosemide started immediately.
+              <strong>Prednisolone 4 mg/kg/day</strong> commenced to reduce
+              GI and renal calcium absorption. <strong>Pamidronate</strong>
+              administered IV. Sucralfate started for GI ulceration.
+              Low-calcium, low-phosphorus diet initiated.
+            </div>
+          </div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-dot" aria-hidden="true"></div>
+          <div class="outcome-content">
+            <div class="outcome-label">Day 3 — Improving</div>
+            <div class="outcome-text">
+              Ca: <strong>12.8 mg/dL ↓</strong> &nbsp;|&nbsp;
+              Phosphorus: <strong>7.2 mg/dL ↓</strong> &nbsp;|&nbsp;
+              Ca × P: <strong>92 mg/L</strong> (still elevated but trending down).
+              Buddy eating small amounts. Less lethargic. Heart rate normalizing.
+            </div>
+          </div>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-dot" aria-hidden="true"></div>
+          <div class="outcome-content">
+            <div class="outcome-label">Day 5–6 — Normalized &amp; Discharged</div>
+            <div class="outcome-text">
+              Ca: <strong>10.4 mg/dL ✓</strong> &nbsp;|&nbsp;
+              Phosphorus: <strong>5.8 mg/dL ✓</strong> &nbsp;|&nbsp;
+              Ca × P: <strong>60 mg/L ✓</strong> (below 70 threshold).
+              Discharged on oral prednisolone and alendronate for
+              <strong>6 weeks</strong> of continued management.
+              Follow-up in 2 weeks.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Takeaways -->
+      <div style="margin-top:20px;">
+        <div class="recovery-title">Key Numbers to Remember</div>
+        <div class="takeaway-grid" role="list" aria-label="Key clinical numbers">
+          <div class="takeaway-card" role="listitem">
+            <span class="takeaway-icon" aria-hidden="true">⚠️</span>
+            <div class="takeaway-label">Toxic Threshold</div>
+            <div class="takeaway-value">&gt;0.5 mg/kg</div>
+            <div class="takeaway-note">Minimum dose causing toxicosis</div>
+          </div>
+          <div class="takeaway-card" role="listitem">
+            <span class="takeaway-icon" aria-hidden="true">💀</span>
+            <div class="takeaway-label">Lethal Dose</div>
+            <div class="takeaway-value">10–15 mg/kg</div>
+            <div class="takeaway-note">LD range in dogs and cats</div>
+          </div>
+          <div class="takeaway-card" role="listitem">
+            <span class="takeaway-icon" aria-hidden="true">⏱️</span>
+            <div class="takeaway-label">Sign Onset</div>
+            <div class="takeaway-value">36–48 hours</div>
+            <div class="takeaway-note">Delayed — reflects metabolic activation</div>
+          </div>
+          <div class="takeaway-card" role="listitem">
+            <span class="takeaway-icon" aria-hidden="true">🧮</span>
+            <div class="takeaway-label">Ca × P Threshold</div>
+            <div class="takeaway-value">&gt;70 mg/L</div>
+            <div class="takeaway-note">Soft tissue mineralization risk</div>
+          </div>
+          <div class="takeaway-card" role="listitem">
+            <span class="takeaway-icon" aria-hidden="true">🫘</span>
+            <div class="takeaway-label">Kidney Ca:P — Chol.</div>
+            <div class="takeaway-value">0.4–0.7</div>
+            <div class="takeaway-note">vs. &gt;2.5 in ethylene glycol</div>
+          </div>
+          <div class="takeaway-card" role="listitem">
+            <span class="takeaway-icon" aria-hidden="true">🪟</span>
+            <div class="takeaway-label">GI Decontamination</div>
+            <div class="takeaway-value">&lt;6–8 hours</div>
+            <div class="takeaway-note">Window for emesis / activated charcoal</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="btn-row" style="margin-top:24px;">
+      <button class="btn btn-primary" onclick="resetAssessment()"
+        aria-label="Retry the assessment from the beginning">
+        ↩ Try Again
+      </button>
+      <button class="btn btn-secondary" onclick="toggleRecovery()"
+        id="recoveryBtn"
+        aria-label="Show or hide Buddy's recovery and key takeaways">
+        🐾 Buddy's Recovery
+      </button>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ── JavaScript ── -->
+<script>
+
+  /* ── State ── */
+  const TOTAL = 3;
+
+  const state = {
+    answered: {},
+    correct:  {},
+    total: 0
+  };
+
+  const correctLetter = { 1: 'C', 2: 'B', 3: 'C' };
+
+  /* ── Feedback copy ── */
+  const feedback = {
+
+    1: {
+      correct: {
+        headline: '✓ Correct — Cholecalciferol toxicosis.',
+        body: 'The combination is diagnostic: <strong>toxin exposure history</strong> (rodenticide + supplement), <strong>40-hour delay</strong> to clinical signs (reflecting metabolic activation time), <strong>suppressed PTH</strong> despite severe hypercalcemia, and <strong>phosphorus rising before calcium</strong>. Hyperparathyroidism would show elevated PTH. Ethylene glycol would show oxalate crystals. Paraneoplastic disease would show elevated PTHrP without toxin history.'
+      },
+      incorrect: {
+        headline: '✗ Not quite — review the diagnostic criteria.',
+        body: 'The correct answer is <strong>C — Cholecalciferol toxicosis</strong>. Key distinguishing features: (1) exposure history to rodenticide and vitamin supplement; (2) 36–48 hour delay to clinical signs; (3) <strong>suppressed PTH</strong> — rules out hyperparathyroidism; (4) phosphorus rose before calcium; (5) no oxalate crystals — rules out ethylene glycol; (6) no lymphadenopathy or PTHrP elevation — rules out paraneoplastic cause.'
+      }
+    },
+
+    2: {
+      correct: {
+        headline: '✓ Correct — IV saline + furosemide is the immediate priority.',
+        body: '<strong>GI decontamination is too late</strong> at 40 hours — the 6–8 hour window has long closed. IV normal saline expands extracellular volume and promotes renal calcium excretion through increased GFR and reduced tubular reabsorption. Furosemide works synergistically by inhibiting the Na-K-2Cl cotransporter, further increasing urinary calcium loss. These are initiated <em>simultaneously</em> with prednisolone. Calcitonin has been replaced by the more effective <strong>pamidronate</strong>. Dietary restriction alone is insufficient for acute severe hypercalcemia.'
+      },
+      incorrect: {
+        headline: '✗ Not quite — consider the timing and mechanism.',
+        body: 'The correct answer is <strong>B — IV normal saline + furosemide</strong>. GI decontamination is not appropriate 40 hours post-ingestion. Calcitonin has largely been replaced by pamidronate due to superior efficacy. Dietary restriction and discharge is inadequate for a Ca×P of 138 mg/L with active AKI. The immediate priority is IV fluid diuresis to drive renal calcium excretion and protect remaining renal function.'
+      }
+    },
+
+    3: {
+      correct: {
+        headline: '✓ Correct — kidney Ca:P ratio is the definitive tissue differentiator.',
+        body: 'A kidney Ca:P ratio of <strong>0.4–0.7</strong> is characteristic of cholecalciferol toxicosis. Normal is 0.1. Ethylene glycol produces a ratio <strong>&gt;2.5</strong> — more than three times higher — due to massive calcium oxalate crystal deposition. Creatinine elevation and PU/PD occur in both toxicoses. Suppressed PTH helps with the broader hypercalcemia differential but is not tissue-specific to distinguish these two toxicoses. The kidney Ca:P ratio on tissue analysis is your most specific differentiator.'
+      },
+      incorrect: {
+        headline: '✗ Not quite — focus on tissue-specific findings.',
+        body: 'The correct answer is <strong>C — kidney Ca:P ratio 0.4–0.7</strong>. Creatinine elevation and PU/PD occur in both cholecalciferol and ethylene glycol toxicosis — they do not differentiate. Suppressed PTH helps with the broader differential for hypercalcemia but is not the tissue-level differentiator. The kidney Ca:P ratio is specific: <strong>0.4–0.7 = cholecalciferol</strong>; <strong>&gt;2.5 = ethylene glycol</strong>. Normal is 0.1.'
+      }
+    }
+
+  };
+
+  /* ── Score data ── */
+  function scoreData(n) {
+    if (n === 3) return {
+      emoji: '🎯',
+      title: 'Case closed — all three correct!',
+      sub: 'Outstanding clinical reasoning. You correctly identified the diagnosis, selected the appropriate first-line treatment given the presentation timing, and applied tissue-level differentiation to distinguish cholecalciferol from ethylene glycol toxicosis. Buddy thanks you.'
+    };
+    if (n === 2) return {
+      emoji: '✅',
+      title: 'Two of three correct — solid work.',
+      sub: 'Strong performance. Review the feedback for the question you missed — each answer reflects a real clinical decision point you\'ll encounter in practice.'
+    };
+    if (n === 1) return {
+      emoji: '📖',
+      title: 'One of three correct — keep reviewing.',
+      sub: 'There\'s important ground to revisit. Read the feedback for each missed question carefully. Focus on the three pillars: diagnosis criteria, treatment sequence, and the kidney Ca:P ratio for differentiation.'
+    };
+    return {
+      emoji: '🔁',
+      title: 'Review the module and try again.',
+      sub: 'These are high-stakes clinical decisions — it takes practice to master them. Use the feedback from each question as your guide, then retry the assessment.'
+    };
+  }
+
+  /* ── Answer handler ── */
+  function answer(qNum, letter, isCorrect) {
+    if (state.answered[qNum] !== undefined) return;
+
+    state.answered[qNum] = letter;
+    state.correct[qNum]  = isCorrect;
+    state.total++;
+
+    ['A','B','C','D'].forEach(l => {
+      const btn = document.getElementById(`q${qNum}-${l}`);
+      if (!btn) return;
+      btn.disabled = true;
+      if (l === letter && isCorrect) {
+        btn.classList.add('correct');
+        btn.querySelector('.option-letter').textContent = '✓';
+      } else if (l === letter && !isCorrect) {
+        btn.classList.add('incorrect');
+        btn.querySelector('.option-letter').textContent = '✗';
+      } else if (l === correctLetter[qNum] && !isCorrect) {
+        btn.classList.add('correct');
+        btn.querySelector('.option-letter').textContent = '✓';
+      } else {
+        btn.classList.add('dimmed');
+      }
+    });
+
+    const fbEl   = document.getElementById(`q${qNum}-feedback`);
+    const fbData = isCorrect ? feedback[qNum].correct : feedback[qNum].incorrect;
+    fbEl.innerHTML = `<strong class="feedback-strong">${fbData.headline}</strong>${fbData.body}`;
+    fbEl.className = 'feedback-box ' + (isCorrect ? 'correct-fb' : 'incorrect-fb');
+
+    updateProgress();
+
+    const next = qNum + 1;
+    if (next <= TOTAL) {
+      const hint = document.getElementById(`q${qNum}-hint`);
+      if (hint) hint.classList.add('visible');
+      setTimeout(() => {
+        const divider   = document.getElementById(`div-${qNum}`);
+        if (divider) divider.style.display = 'block';
+        const nextBlock = document.getElementById(`q${next}-block`);
+        if (nextBlock) {
+          nextBlock.classList.remove('hidden');
+          nextBlock.classList.add('reveal');
+          if (hint) hint.classList.remove('visible');
+          nextBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => {
+            const firstOpt = document.getElementById(`q${next}-A`);
+            if (firstOpt) firstOpt.focus();
+          }, 600);
+        }
+      }, 1400);
+    }
+
+    if (state.total === TOTAL) {
+      setTimeout(showCompletion, 1400);
+    }
+  }
+
+  /* ── Progress ── */
+  function updateProgress() {
+    const pct = (state.total / TOTAL) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressFraction').textContent =
+      `${state.total} of ${TOTAL} answered`;
+    document.getElementById('progressBar').setAttribute('aria-valuenow', state.total);
+  }
+
+  /* ── Completion ── */
+  function showCompletion() {
+    const correctCount = Object.values(state.correct).filter(Boolean).length;
+    const data  = scoreData(correctCount);
+    const banner = document.getElementById('completionBanner');
+
+    document.getElementById('bannerEmoji').textContent = data.emoji;
+    document.getElementById('bannerTitle').textContent = data.title;
+    document.getElementById('bannerSub').textContent   = data.sub;
+
+    let pillsHTML = `<span class="score-pill pill-neutral">Score: ${correctCount} / ${TOTAL}</span>`;
+    for (let i = 1; i <= TOTAL; i++) {
+      const ok = state.correct[i];
+      pillsHTML += `
+        <span class="score-pill ${ok ? 'pill-correct' : 'pill-incorrect'}">
+          Q${i}: ${ok ? '✓ Correct' : '✗ Incorrect'}
+        </span>`;
+    }
+    document.getElementById('scorePills').innerHTML = pillsHTML;
+
+    banner.classList.remove('hidden');
+    setTimeout(() => {
+      banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
+  }
+
+  /* ── Toggle recovery section ── */
+  function toggleRecovery() {
+    const sec = document.getElementById('recoverySection');
+    const btn = document.getElementById('recoveryBtn');
+    const showing = sec.classList.contains('visible');
+    sec.classList.toggle('visible');
+    btn.textContent = showing ? '🐾 Buddy\'s Recovery' : '🐾 Hide Recovery';
+  }
+
+  /* ── Reset ── */
+  function resetAssessment() {
+    state.answered = {};
+    state.correct  = {};
+    state.total    = 0;
+
+    for (let i = 1; i <= TOTAL; i++) {
+      ['A','B','C','D'].forEach(l => {
+        const btn = document.getElementById(`q${i}-${l}`);
+        if (!btn) return;
+        btn.disabled = false;
+        btn.classList.remove('correct','incorrect','dimmed');
+        btn.querySelector('.option-letter').textContent = l;
+      });
+
+      const fbEl = document.getElementById(`q${i}-feedback`);
+      if (fbEl) { fbEl.className = 'feedback-box'; fbEl.innerHTML = ''; }
+
+      const hint = document.getElementById(`q${i}-hint`);
+      if (hint) hint.classList.remove('visible');
+    }
+
+    for (let i = 2; i <= TOTAL; i++) {
+      const block = document.getElementById(`q${i}-block`);
+      if (block) { block.classList.add('hidden'); block.classList.remove('reveal'); }
+      const div = document.getElementById(`div-${i-1}`);
+      if (div) div.style.display = 'none';
+    }
+
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('progressFraction').textContent = `0 of ${TOTAL} answered`;
+    document.getElementById('progressBar').setAttribute('aria-valuenow', 0);
+
+    const banner = document.getElementById('completionBanner');
+    banner.classList.add('hidden');
+
+    const recovery = document.getElementById('recoverySection');
+    recovery.classList.remove('visible');
+    document.getElementById('recoveryBtn').textContent = '🐾 Buddy\'s Recovery';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      const first = document.getElementById('q1-A');
+      if (first) first.focus();
+    }, 400);
+  }
+
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
